@@ -1,0 +1,6 @@
+{
+  "appId": "com.familychat.app",
+  "appName": "Семейный чат",
+  "webDir": "public",
+  "bundledWebRuntime": false
+}

@@ -1,0 +1,28 @@
+{
+  "name": "family-chat",
+  "version": "1.0.0",
+  "description": "Simple web messenger for up to 20 participants",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "cap:sync": "npx cap sync",
+    "cap:android": "npx cap open android",
+    "cap:ios": "npx cap open ios"
+  },
+  "keywords": [
+    "chat",
+    "websocket",
+    "messenger"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@capacitor/core": "^7.1.0",
+    "express": "^4.21.2",
+    "ws": "^8.18.1"
+  },
+  "devDependencies": {
+    "@capacitor/android": "^7.1.0",
+    "@capacitor/cli": "^7.1.0",
+    "@capacitor/ios": "^7.1.0"
+  }
+}

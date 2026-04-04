@@ -1,0 +1,20 @@
+{
+  "name": "Семейный чат",
+  "short_name": "Чат",
+  "description": "Семейный веб-мессенджер для общения до 20 человек в одном канале.",
+  "lang": "ru",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f7f2e8",
+  "theme_color": "#0d9488",
+  "icons": [
+    {
+      "src": "/icons/chat-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

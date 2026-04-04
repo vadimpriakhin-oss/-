@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#0d9488" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Семейный чат" />
+    <meta name="format-detection" content="telephone=no" />
+    <title>Семейный чат</title>
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" href="/icons/chat-icon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css?v=4" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <div class="app-tools">
+        <button id="install-app" class="install-app hidden" type="button">Установить приложение</button>
+        <p id="install-hint" class="install-hint">
+          На телефоне чат можно открыть как приложение и закрепить на главном экране.
+        </p>
+      </div>
+
+      <section class="hero-card">
+        <div>
+          <p class="eyebrow">Онлайн до 20 человек</p>
+          <h1>Семейный чат</h1>
+          <p class="hero-text">
+            Простой общий мессенджер в браузере: зарегистрируйтесь по номеру телефона,
+            зайдите в чат и общайтесь в одном общем канале.
+          </p>
+        </div>
+
+        <form id="join-form" class="join-form">
+          <label for="phone">Номер телефона</label>
+          <input
+            id="phone"
+            name="phone"
+            type="tel"
+            inputmode="tel"
+            autocomplete="tel"
+            placeholder="Например, +44 20 7946 0958"
+            required
+          />
+
+          <label for="name">Имя в чате</label>
+          <input id="name" name="name" maxlength="24" placeholder="Например, Анна" />
+          <div class="auth-actions">
+            <button type="submit" name="authAction" value="login">Войти</button>
+            <button class="secondary-button" type="submit" name="authAction" value="register">Регистрация</button>
+          </div>
+          <p class="join-note">
+            Введите номер целиком в одном поле: код страны и номер. Например, +7 999 123 45 67.
+          </p>
+          <p id="join-error" class="status error" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <section id="chat-layout" class="chat-layout hidden" aria-live="polite">
+        <aside class="sidebar">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow">Участники</p>
+              <h2 id="online-count">0 / 20</h2>
+            </div>
+            <span id="self-name" class="self-badge"></span>
+          </div>
+          <form id="nickname-form" class="nickname-form">
+            <label for="nickname-input">Новый никнейм</label>
+            <div class="nickname-row">
+              <input id="nickname-input" name="nickname" maxlength="24" placeholder="Введите новый ник" />
+              <button type="submit">Сменить</button>
+            </div>
+            <p id="nickname-error" class="status error" aria-live="polite"></p>
+          </form>
+
+          <form id="profile-form" class="profile-form">
+            <label for="profile-name">Имя профиля</label>
+            <input id="profile-name" name="profileName" maxlength="24" placeholder="Например, Вадим" required />
+
+            <label for="profile-bio">О себе</label>
+            <textarea
+              id="profile-bio"
+              name="profileBio"
+              maxlength="200"
+              rows="2"
+              placeholder="Коротко о себе"
+            ></textarea>
+
+            <label for="profile-avatar">Аватар</label>
+            <input id="profile-avatar" name="profileAvatar" type="file" accept="image/*" />
+            <div id="profile-avatar-preview" class="profile-avatar-preview hidden"></div>
+
+            <button type="submit" class="secondary-button">Сохранить профиль</button>
+            <p id="profile-error" class="status error" aria-live="polite"></p>
+          </form>
+
+          <ul id="users-list" class="users-list"></ul>
+        </aside>
+
+        <main class="chat-panel">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow">Общий канал</p>
+              <h2>Сообщения</h2>
+            </div>
+          </div>
+
+          <div id="messages" class="messages"></div>
+          <button id="scroll-to-bottom" class="scroll-to-bottom hidden" type="button" aria-label="Перейти к последним сообщениям">
+            ↓
+          </button>
+
+          <form id="message-form" class="message-form">
+            <textarea
+              id="message-input"
+              maxlength="500"
+              placeholder="Напишите сообщение"
+              rows="2"
+            ></textarea>
+
+            <div class="media-attach-row">
+              <label for="media-input" class="media-attach-label">Фото или видео</label>
+              <input id="media-input" name="media" type="file" accept="image/*,video/*" />
+              <button id="clear-media" class="secondary-button" type="button">Очистить файл</button>
+            </div>
+            <div id="media-preview" class="media-preview hidden"></div>
+
+            <div class="composer-bar">
+              <p id="message-error" class="status error" aria-live="polite"></p>
+              <button type="submit">Отправить</button>
+            </div>
+          </form>
+        </main>
+      </section>
+    </div>
+
+    <script src="/config.js?v=4"></script>
+    <script src="/app.js?v=4" defer></script>
+  </body>
+</html>
