@@ -71,7 +71,7 @@ function normalizePhone(value) {
     return '';
   }
 
-  return `${hasPlus ? '+' : '+'}${digits}`;
+  return `${hasPlus ? '+' : ''}${digits}`;
 }
 
 function getAuthAction(value) {
@@ -243,12 +243,13 @@ function maskPhone(phone) {
     return '';
   }
 
+  const prefix = phone.startsWith('+') ? '+' : '';
   const digits = phone.replace(/\D/g, '');
   if (digits.length < 4) {
     return phone;
   }
 
-  return `+${digits.slice(0, digits.length - 4).replace(/\d/g, '•')}${digits.slice(-4)}`;
+  return `${prefix}${digits.slice(0, digits.length - 4).replace(/\d/g, '•')}${digits.slice(-4)}`;
 }
 
 function broadcast(payload) {
