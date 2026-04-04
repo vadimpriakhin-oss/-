@@ -486,6 +486,6 @@ wss.on('connection', (socket) => {
   });
 });
 
-server.listen(PORT, () => {
-  console.log(`Messenger started on http://localhost:${PORT}`);
+server.listen(PORT, '0.0.0.0', () => {
+  console.log(`Messenger started on http://0.0.0.0:${PORT}`);
 });
