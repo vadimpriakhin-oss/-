@@ -71,7 +71,7 @@ function normalizePhone(value) {
     return '';
   }
 
-  return `${hasPlus ? '+' : '+'}${digits}`;
+  return `${hasPlus ? '+' : ''}${digits}`;
 }
 
 function getAuthAction(value) {
